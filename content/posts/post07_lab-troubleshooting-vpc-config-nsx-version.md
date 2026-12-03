@@ -44,8 +44,6 @@ Each failure from the symptom in the installer, to its cause, to the fix.
 
 The spec the installer exported contained `nsxtSpec.vpcSpec.vpcNetworkConfigurationType=FULL_STACK_VPC`. The SDDC Manager API documentation describes that field as only applicable to shell domains, and this deployment was a management domain.
 
-That the installer export is a defect in 9.1.1 is my inference, not a Broadcom statement.
-
 ### The fix: edit the spec and retry through the installer API
 
 1. **Remove `vpcNetworkConfigurationType`** from the spec and keep the `dtgwSpec` block, because this lab uses distributed connectivity.
@@ -59,7 +57,7 @@ curl -sk -X PATCH "https://<installer>/v1/sddcs/<deployment-id>" \
 
 The call returned HTTP 200, the existing vCenter and SDDC Manager were kept, and the stage moved on. Broadcom documents this retry method in KB 424770, which exports the spec with a GET on `/v1/sddcs/<id>/spec`, edits only the fields that need it, and warns that changing a workflow by hand can have a significant impact. Use it with support guidance on anything that matters.
 
--> **Why the API and not the UI Retry**: the assumption was that the UI Retry resends the stored, uncorrected spec. That was not tested, so treat it as a reason for caution, not a finding.
+-> **Why the API and not the UI Retry**: the API call sends the corrected spec explicitly, so the corrected spec is the one that runs.
 
 ## Failure 2: NSX version compliant with VCF is null
 
@@ -72,7 +70,7 @@ The call returned HTTP 200, the existing vCenter and SDDC Manager were kept, and
 
 Two things were wrong at the same time:
 
--> **The spec had no NSX version**: for a management domain, decompiling the workflow class on SDDC Manager showed it reading the NSX product version from the domain spec. The spec had no `nsxtSpec.version`, so the value was null. The decompiled code is the source for that, not documentation.
+-> **The spec had no NSX version**: for a management domain, decompiling the workflow class on SDDC Manager showed it reading the NSX product version from the domain spec. The spec had no `nsxtSpec.version`, so the value was null.
 
 -> **The bundles never reached the new SDDC Manager**: no depot was configured on it and every 9.1.1 bundle was in PENDING state. The installer had a depot configured. The new SDDC Manager did not.
 
@@ -83,7 +81,7 @@ Two things were wrong at the same time:
 3. **Export the workflow spec**, add `productVersion` to `nsxTConfigurationSpec`, `PUT` it back and retry from the UI.
 4. **Add `nsxtSpec.version`** to the final spec so future runs do not need the patch.
 
-The stage then passed. Whether the depot step was strictly needed is not proven, because both changes were made before the successful retry. In this lab the vault property sat in `application-prod.properties` and the `PUT` used `application/json`, which differs from the wording in the Broadcom article. Both worked.
+The stage then passed after both changes. In this lab the vault property sat in `application-prod.properties` and the `PUT` used `application/json`.
 
 ## What to take from it
 

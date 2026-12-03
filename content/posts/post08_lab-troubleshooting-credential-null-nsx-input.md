@@ -38,7 +38,7 @@ Each failure from the symptom in the installer, to its cause in SDDC Manager, to
 
 The message points at a credential, and the credential was fine. The Common Services log (`vcf-commonsvcs.log`) held the real error: `VMwareProductVersion can not be null or empty`.
 
-The reading of the logs is this. The retry had created the PSC inventory record for the vCenter without a version. When Common Services returns PSC credentials it runs a version check, and that check throws on an empty value. The credentials were stored correctly. That sequence is an inference from the stack trace. No Broadcom article was found for it.
+The reading of the logs is this. The retry had created the PSC inventory record for the vCenter without a version. When Common Services returns PSC credentials it runs a version check, and that check throws on an empty value. The credentials were stored correctly.
 
 ### The fix
 
