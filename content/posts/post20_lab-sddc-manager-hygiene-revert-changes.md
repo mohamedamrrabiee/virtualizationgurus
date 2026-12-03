@@ -19,6 +19,14 @@ Bring-up and host commissioning in this lab needed a few edits on SDDC Manager: 
 
 The whole clean-up took a few minutes, including a 90 second wait for the services to restart.
 
+## Architecture at a glance
+
+Each change made on SDDC Manager, what it leaves behind, and how it is reverted and checked.
+
+<div class="diagram-embed">
+  <object type="image/svg+xml" data="/images/diagrams/lab-sddc-manager-hygiene-revert-changes-glance.svg"></object>
+</div>
+
 ## What was changed, and why it goes
 
 Two kinds of change were made on the SDDC Manager appliance as root:
