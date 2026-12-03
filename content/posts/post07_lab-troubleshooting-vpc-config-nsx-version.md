@@ -19,6 +19,14 @@ The Configure vSphere cluster stage is the longest in a bring-up, and in this la
 
 This post covers both, the retry method that fixed the first, and the workflow vault edit that fixed the second. Those methods change the state of a running deployment, so the caution at the end matters as much as the fix.
 
+## Architecture at a glance
+
+The VCF Installer is a separate, temporary appliance. It deploys vCenter and a new SDDC Manager VM, and the offline depot is configured on the installer only. Nothing carries the depot over to the new SDDC Manager, which is why its bundles stayed pending in Failure 2.
+
+<div class="diagram-embed">
+  <object type="image/svg+xml" data="/images/diagrams/lab-troubleshooting-vpc-config-nsx-version-glance.svg"></object>
+</div>
+
 ## Failure 1: the VPC network configuration type is not allowed
 
 -> **Where**: bring-up, Configure vSphere cluster, Trigger SDDC Initialize workflow.
