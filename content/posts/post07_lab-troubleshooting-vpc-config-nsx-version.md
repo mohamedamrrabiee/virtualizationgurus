@@ -2,7 +2,7 @@
 title: "Troubleshooting Bring-up 2: VPC Config Type and the NSX Version"
 slug: "lab-troubleshooting-vpc-config-nsx-version"
 date: 2026-12-03
-draft: true
+draft: false
 tags: ["VCF", "VMware", "Lab", "Troubleshooting", "VCF Installer", "SDDC Manager"]
 categories: ["VCF 9", "Lab Series"]
 labPart: 7
