@@ -21,7 +21,7 @@ This post covers both, the retry method that fixed the first, and the workflow v
 
 ## Architecture at a glance
 
-The VCF Installer is a separate, temporary appliance. It deploys vCenter and a new SDDC Manager VM, and the offline depot is configured on the installer only. Nothing carries the depot over to the new SDDC Manager, which is why its bundles stayed pending in Failure 2.
+The VCF Installer is a separate, temporary appliance deployed outside the management domain ESX hosts, so it is never converted into the SDDC Manager. It deploys vCenter and a brand new SDDC Manager VM, and the offline depot is configured on the installer only. Nothing carries the depot over to the new SDDC Manager, which is why its bundles stayed pending in Failure 2.
 
 <div class="diagram-embed">
   <object type="image/svg+xml" data="/images/diagrams/lab-troubleshooting-vpc-config-nsx-version-glance.svg"></object>
