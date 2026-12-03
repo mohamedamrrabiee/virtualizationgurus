@@ -27,6 +27,12 @@ The VCF Installer is a separate, temporary appliance. It deploys vCenter and a n
   <object type="image/svg+xml" data="/images/diagrams/lab-troubleshooting-vpc-config-nsx-version-glance.svg"></object>
 </div>
 
+Each failure from the symptom in the installer, to its cause, to the fix.
+
+<div class="diagram-embed">
+  <object type="image/svg+xml" data="/images/diagrams/lab-troubleshooting-vpc-config-nsx-version-fix-glance.svg"></object>
+</div>
+
 ## Failure 1: the VPC network configuration type is not allowed
 
 -> **Where**: bring-up, Configure vSphere cluster, Trigger SDDC Initialize workflow.

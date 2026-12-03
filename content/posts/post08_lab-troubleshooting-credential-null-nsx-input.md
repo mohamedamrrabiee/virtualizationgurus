@@ -19,6 +19,14 @@ The previous post fixed a spec problem and a missing NSX version. The next two f
 
 This is the last of the three troubleshooting posts. After these two fixes the management domain deployment ran to completion.
 
+## Architecture at a glance
+
+Each failure from the symptom in the installer, to its cause in SDDC Manager, to the fix.
+
+<div class="diagram-embed">
+  <object type="image/svg+xml" data="/images/diagrams/lab-troubleshooting-credential-null-nsx-input-glance.svg"></object>
+</div>
+
 ## Failure 1: credential null for the PSC
 
 -> **Where**: bring-up, Configure vSphere cluster, Generate VCF Domain Runtime Data Model, at step 55 of 135.

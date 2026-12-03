@@ -19,6 +19,14 @@ The first bring-up attempt failed at Deploy vCenter. The fix for the root cause 
 
 Both failures came from the same event, and both are easy to misread. This is the diagnostic path from the symptom in the installer to the fix on the host.
 
+## Architecture at a glance
+
+Each failure from the symptom in the installer, to its cause on the host, to the fix.
+
+<div class="diagram-embed">
+  <object type="image/svg+xml" data="/images/diagrams/lab-troubleshooting-thumbprint-vsan-glance.svg"></object>
+</div>
+
 ## Failure 1: Deploy vCenter fails at Datacenter Creation
 
 -> **Where**: bring-up, Deploy vCenter, step Datacenter Creation, after three automatic retries.
