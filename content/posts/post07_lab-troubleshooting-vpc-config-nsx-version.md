@@ -81,7 +81,7 @@ The stage then passed. Whether the depot step was strictly needed is not proven,
 
 -> **Treat the workflow vault as a last resort**: snapshot SDDC Manager first, remove the HTTP access property afterwards, and expect support to ask what you changed.
 
--> **Do this on a production deployment only with a support case open.** These are lab recoveries, not procedures.
+-> **Do not do this on a production deployment unless an open support case instructs it.** These are lab recoveries, not procedures.
 
 ## What's Next
 
